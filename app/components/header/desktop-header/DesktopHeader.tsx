@@ -1,9 +1,9 @@
 import React from 'react'
 
-export default function DesktopNav() {
+export default function DesktopHeader() {
     return (
         <div className='hidden lg:block'>
-            desktop nav
+            desktop header
         </div>
     )
 }

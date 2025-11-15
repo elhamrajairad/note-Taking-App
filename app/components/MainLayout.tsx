@@ -1,10 +1,12 @@
 import React from 'react'
 import MobileNav from './navbar/MobileNav'
-import DesktopNav from './navbar/desktop-nav/DesktopNav'
+import DesktopNav from './header/desktop-header/DesktopHeader'
+import MobileHeader from './header/MobileHeader'
 
 export default function MainLayout() {
     return (
         <main>
+            <MobileHeader />
             <DesktopNav />
             <MobileNav />
         </main>
