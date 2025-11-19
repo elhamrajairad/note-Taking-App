@@ -2,6 +2,7 @@ import CreateNoteForm from '../form-create-note/CreateNoteForm'
 import DesktopHeader from '../header/desktop-header/DesktopHeader'
 import CreateNoteButton from './create-note-section/CreateNoteButton'
 import ListOfNotes from './create-note-section/ListOfNotes'
+import RightSidebar from './right-sidebar/RightSidebar'
 import Sidebar from './sidebar/Sidebar'
 
 export default function DesktopMain() {
@@ -15,9 +16,8 @@ export default function DesktopMain() {
                         <CreateNoteButton />
                         <ListOfNotes />
                     </aside>
-                    <section className='col-span-5 '>
-                        <CreateNoteForm />
-                    </section>
+                    <CreateNoteForm />
+                    <RightSidebar />
                 </section>
             </section>
         </main>

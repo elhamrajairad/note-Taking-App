@@ -4,7 +4,7 @@ import clockIcon from "@/public/icon-clock.svg"
 
 export default function CreateNoteForm() {
     return (
-        <section className='p-4'>
+        <section className='p-4 col-span-4'>
             <input type="text" placeholder='Enter a title ...'
                 className='text-3xl font-bold  p-2 placeholder:text-3xl placeholder:text-gray-300 placeholder:font-bold w-full outline-none' />
             <label htmlFor='tag' className='flex justify-start items-center gap-20 text-sm my-3'>
