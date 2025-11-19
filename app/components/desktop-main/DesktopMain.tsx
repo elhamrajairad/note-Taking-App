@@ -7,11 +7,11 @@ import Sidebar from './sidebar/Sidebar'
 
 export default function DesktopMain() {
     return (
-        <main className=' grid-cols-8 hidden lg:grid'>
+        <main className='hidden lg:grid grid-cols-8 overflow-x-hidden'>
             <Sidebar />
-            <section className=' col-span-7'>
+            <section className='lg:col-span-7'>
                 <DesktopHeader />
-                <section className='grid grid-cols-6 border-t border-gray-200'>
+                <section className='grid lg:grid-cols-3 xl:grid-cols-6 border-t border-gray-200'>
                     <aside className='col-span-1 border-r border-gray-200 h-svh py-4 px-6'>
                         <CreateNoteButton />
                         <ListOfNotes />
