@@ -1,5 +1,6 @@
 import CreateNoteForm from '../form-create-note/CreateNoteForm'
 import DesktopHeader from '../header/desktop-header/DesktopHeader'
+import SidebarSetting from '../header/desktop-header/setting-tab/SidebarSetting'
 import CreateNoteButton from './create-note-section/CreateNoteButton'
 import ListOfNotes from './create-note-section/ListOfNotes'
 import RightSidebar from './right-sidebar/RightSidebar'
@@ -13,8 +14,13 @@ export default function DesktopMain() {
                 <DesktopHeader />
                 <section className='grid lg:grid-cols-3 xl:grid-cols-6 border-t border-gray-200'>
                     <aside className='col-span-1 border-r border-gray-200 h-svh py-4 px-6'>
-                        <CreateNoteButton />
-                        <ListOfNotes />
+                        <section className=''>
+                            <CreateNoteButton />
+                            <ListOfNotes />
+                        </section>
+                        <section className='hidden'>
+                            <SidebarSetting />
+                        </section>
                     </aside>
                     <CreateNoteForm />
                     <RightSidebar />
