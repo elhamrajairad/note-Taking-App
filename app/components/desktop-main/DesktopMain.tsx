@@ -4,6 +4,7 @@ import SidebarSetting from '../header/desktop-header/setting-tab/SidebarSetting'
 import CreateNoteButton from './create-note-section/CreateNoteButton'
 import ListOfNotes from './create-note-section/ListOfNotes'
 import RightSidebar from './right-sidebar/RightSidebar'
+import SettingMain from './setting-main/SettingMain'
 import Sidebar from './sidebar/Sidebar'
 
 export default function DesktopMain() {
