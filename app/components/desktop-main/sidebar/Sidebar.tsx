@@ -1,15 +1,32 @@
+"use client"
 import Image from 'next/image'
 import logo from "@/public/logo.svg"
 import TabSidebar from './TabSidebar'
 import homeIcon from "@/public/home.svg"
 import archiveIcon from "@/public/archive.svg"
+import { useContextNotes } from '@/app/ContextNotes'
+
 export default function Sidebar() {
+    const titleTabs = [
+        { id: 1, title: "all", src: homeIcon },
+        { id: 2, title: "archive", src: archiveIcon }
+
+    ]
+    const { active, setToggleTab } = useContextNotes()
+
     return (
         <aside className='lg:col-span-1   border-r border-gray-200 h-svh p-4 py-7 '>
             <Image src={logo} alt='logo' width={110} height={110} />
             <section className='my-6'>
-                <TabSidebar src={homeIcon} title='all notes' />
-                <TabSidebar src={archiveIcon} title='archive note' />
+                {titleTabs.map(tab =>
+                    <TabSidebar
+                        src={tab.src}
+                        title={tab.title}
+                        key={tab.id}
+                        setActiveTab={() => setToggleTab(tab.title)}
+                        activeTab={tab.title === active}
+                    />)}
+
             </section>
             <section className='pt-4 border-t border-gray-200'>
                 <h2>Tags</h2>

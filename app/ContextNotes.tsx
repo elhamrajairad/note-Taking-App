@@ -1,7 +1,8 @@
 "use client"
-import React, { createContext, useContext } from "react";
+import React, { createContext, useContext, useState } from "react";
 interface IContextNotesProps {
-    active: boolean
+    active: string
+    setToggleTab: (active: string) => void
 }
 
 export const ContextNotes = createContext<IContextNotesProps | null>(null)
@@ -12,6 +13,10 @@ export function useContextNotes() {
 }
 
 export function ProviderNotes({ children }: { children: React.ReactNode }) {
-    return <ContextNotes.Provider value={null}>{children}</ContextNotes.Provider>
+    const [active, setToggleTab] = useState<string>("all")
+    return <ContextNotes.Provider value={{
+        active,
+        setToggleTab
+    }}>{children}</ContextNotes.Provider>
 }
 
