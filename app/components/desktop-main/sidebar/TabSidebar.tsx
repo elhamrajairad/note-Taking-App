@@ -5,7 +5,7 @@ interface ITabSidebarProps {
     src: string
     title: string
     className?: string
-    activeTab: boolean
+    activeTab?: boolean
     setActiveTab?: () => void
 }
 

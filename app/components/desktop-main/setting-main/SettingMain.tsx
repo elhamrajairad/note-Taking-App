@@ -1,10 +1,12 @@
-import React from 'react'
-import SettingBox from './box/SettingBox'
+"use client"
+import { useContextNotes } from '@/app/ContextNotes'
+import SidebarSetting from '../../header/desktop-header/setting-tab/SidebarSetting'
 
 export default function SettingMain() {
+    const { settingStatus } = useContextNotes()
     return (
-        <section className='p-4'>
-            <SettingBox />
+        <section className={`${settingStatus ? "" : "hidden"}`}>
+            <SidebarSetting />
         </section>
     )
 }

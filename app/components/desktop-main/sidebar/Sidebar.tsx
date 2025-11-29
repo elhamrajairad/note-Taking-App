@@ -12,7 +12,12 @@ export default function Sidebar() {
         { id: 2, title: "archive", src: archiveIcon }
 
     ]
-    const { active, setToggleTab } = useContextNotes()
+    const { active, setToggleTab, setSettingStatus } = useContextNotes()
+    function handlerToggleTab(tab: string) {
+        setToggleTab(tab)
+        setSettingStatus(false)
+
+    }
 
     return (
         <aside className='lg:col-span-1   border-r border-gray-200 h-svh p-4 py-7 '>
@@ -23,7 +28,7 @@ export default function Sidebar() {
                         src={tab.src}
                         title={tab.title}
                         key={tab.id}
-                        setActiveTab={() => setToggleTab(tab.title)}
+                        setActiveTab={() => handlerToggleTab(tab.title)}
                         activeTab={tab.title === active}
                     />)}
 

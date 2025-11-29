@@ -3,6 +3,12 @@ import React, { createContext, useContext, useState } from "react";
 interface IContextNotesProps {
     active: string
     setToggleTab: (active: string) => void
+    newNoteStatus: boolean
+    setNewNoteStatusToggle: (status: boolean) => void
+    settingStatus: boolean
+    setSettingStatus: (status: boolean) => void
+    activeTabSetting: string
+    setTabActiveSetting: (tabName: string) => void
 }
 
 export const ContextNotes = createContext<IContextNotesProps | null>(null)
@@ -14,9 +20,18 @@ export function useContextNotes() {
 
 export function ProviderNotes({ children }: { children: React.ReactNode }) {
     const [active, setToggleTab] = useState<string>("all")
+    const [newNoteStatus, setNewNoteStatusToggle] = useState<boolean>(false)
+    const [settingStatus, setSettingStatus] = useState<boolean>(false)
+    const [activeTabSetting, setTabActiveSetting] = useState<string>("font")
     return <ContextNotes.Provider value={{
         active,
-        setToggleTab
+        setToggleTab,
+        newNoteStatus,
+        setNewNoteStatusToggle,
+        settingStatus,
+        setSettingStatus,
+        activeTabSetting,
+        setTabActiveSetting
     }}>{children}</ContextNotes.Provider>
 }
 
