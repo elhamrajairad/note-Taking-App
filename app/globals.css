@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @theme {
+  --breakpoint-xs:320px
   --color-lightHeader: #f3f5f8;
   --color-primary: #335cff;
   --color-grayShadow: #717784;

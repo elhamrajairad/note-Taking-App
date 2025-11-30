@@ -9,6 +9,8 @@ interface IContextNotesProps {
     setSettingStatus: (status: boolean) => void
     activeTabSetting: string
     setTabActiveSetting: (tabName: string) => void
+    activeTabMobileApp: string
+    setActiveTabMobileApp: (tab: string) => void
 }
 
 export const ContextNotes = createContext<IContextNotesProps | null>(null)
@@ -20,6 +22,7 @@ export function useContextNotes() {
 
 export function ProviderNotes({ children }: { children: React.ReactNode }) {
     const [active, setToggleTab] = useState<string>("all")
+    const [activeTabMobileApp, setActiveTabMobileApp] = useState<string>("home")
     const [newNoteStatus, setNewNoteStatusToggle] = useState<boolean>(false)
     const [settingStatus, setSettingStatus] = useState<boolean>(false)
     const [activeTabSetting, setTabActiveSetting] = useState<string>("font")
@@ -31,7 +34,9 @@ export function ProviderNotes({ children }: { children: React.ReactNode }) {
         settingStatus,
         setSettingStatus,
         activeTabSetting,
-        setTabActiveSetting
+        setTabActiveSetting,
+        activeTabMobileApp,
+        setActiveTabMobileApp
     }}>{children}</ContextNotes.Provider>
 }
 
