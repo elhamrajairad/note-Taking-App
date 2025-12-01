@@ -1,5 +1,5 @@
 "use client"
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import { ISingleNoteProps } from "./components/form-create-note/CreateNoteForm";
 interface IContextNotesProps {
     active: string
@@ -37,6 +37,24 @@ export function ProviderNotes({ children }: { children: React.ReactNode }) {
     function handlerSetNewNote(note: ISingleNoteProps) {
         setNotes(prev => ([...prev, note]))
     }
+
+    useEffect(() => {
+        const savedNotes = localStorage.getItem("notes")
+        if (savedNotes) {
+            try {
+                const parsedNotes = JSON.parse(savedNotes)
+                if (Array.isArray(parsedNotes)) {
+                    setNotes(parsedNotes)
+                }
+            } catch (error) {
+                console.error("Failed to parse saved notes:", error)
+            }
+        }
+    }, [])
+
+    useEffect(() => {
+        localStorage.setItem("notes", JSON.stringify(notes))
+    }, [notes])
 
     return <ContextNotes.Provider value={{
         active,
