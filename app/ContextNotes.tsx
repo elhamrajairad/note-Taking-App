@@ -1,5 +1,6 @@
 "use client"
 import React, { createContext, useContext, useState } from "react";
+import { ISingleNoteProps } from "./components/form-create-note/CreateNoteForm";
 interface IContextNotesProps {
     active: string
     setToggleTab: (active: string) => void
@@ -11,6 +12,10 @@ interface IContextNotesProps {
     setTabActiveSetting: (tabName: string) => void
     activeTabMobileApp: string
     setActiveTabMobileApp: (tab: string) => void
+
+    //notes
+    notes: ISingleNoteProps[]
+    handlerSetNewNote: (note: ISingleNoteProps) => void
 }
 
 export const ContextNotes = createContext<IContextNotesProps | null>(null)
@@ -21,11 +26,18 @@ export function useContextNotes() {
 }
 
 export function ProviderNotes({ children }: { children: React.ReactNode }) {
+    // manage tabs:
     const [active, setToggleTab] = useState<string>("all")
     const [activeTabMobileApp, setActiveTabMobileApp] = useState<string>("home")
     const [newNoteStatus, setNewNoteStatusToggle] = useState<boolean>(false)
     const [settingStatus, setSettingStatus] = useState<boolean>(false)
     const [activeTabSetting, setTabActiveSetting] = useState<string>("font")
+    //manage notes:
+    const [notes, setNotes] = useState<ISingleNoteProps[]>([])
+    function handlerSetNewNote(note: ISingleNoteProps) {
+        setNotes(prev => ([...prev, note]))
+    }
+
     return <ContextNotes.Provider value={{
         active,
         setToggleTab,
@@ -36,7 +48,9 @@ export function ProviderNotes({ children }: { children: React.ReactNode }) {
         activeTabSetting,
         setTabActiveSetting,
         activeTabMobileApp,
-        setActiveTabMobileApp
+        setActiveTabMobileApp,
+        notes,
+        handlerSetNewNote
     }}>{children}</ContextNotes.Provider>
 }
 
