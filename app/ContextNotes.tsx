@@ -26,6 +26,11 @@ interface IContextNotesProps {
     //notes
     notes: ISingleNoteProps[]
     handlerSetNewNote: (note: INewNoteProps) => void
+    activeNote: string
+    setActiveNote: (id: string) => void
+    handlerDeleteNote: (id: string) => void
+    archiveNotes: ISingleNoteProps[]
+    handlerSetArchiveNotes: (id: string) => void
 }
 
 export const ContextNotes = createContext<IContextNotesProps | null>(null)
@@ -44,6 +49,9 @@ export function ProviderNotes({ children }: { children: React.ReactNode }) {
     const [activeTabSetting, setTabActiveSetting] = useState<string>("font")
     //manage notes:
     const [notes, setNotes] = useState<ISingleNoteProps[]>([])
+    const [activeNote, setActiveNote] = useState("")
+    const [archiveNotes, setArchiveNotes] = useState<ISingleNoteProps[]>([])
+
     function handlerSetNewNote(note: INewNoteProps) {
         if (!note.title.trim()) return
 
@@ -66,6 +74,13 @@ export function ProviderNotes({ children }: { children: React.ReactNode }) {
         setNotes(prev => ([...prev, newNoteToAdd]))
     }
 
+    function handlerDeleteNote(id: string) {
+        setNotes(prev => prev.filter(note => note.id != id))
+    }
+    function handlerSetArchiveNotes(id: string) {
+        const newNoteArchive = notes.filter(note => note.id == id)
+        setArchiveNotes(prev => ([...prev, newNoteArchive[0]]))
+    }
     useEffect(() => {
         const savedNotes = localStorage.getItem("notes")
         if (savedNotes) {
@@ -96,7 +111,12 @@ export function ProviderNotes({ children }: { children: React.ReactNode }) {
         activeTabMobileApp,
         setActiveTabMobileApp,
         notes,
-        handlerSetNewNote
+        handlerSetNewNote,
+        activeNote,
+        setActiveNote,
+        handlerDeleteNote,
+        archiveNotes,
+        handlerSetArchiveNotes
     }}>{children}</ContextNotes.Provider>
 }
 

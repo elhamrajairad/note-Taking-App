@@ -1,10 +1,12 @@
+"use client"
 import { ISingleNoteProps } from "@/app/ContextNotes";
 
-export default function SingleNote({ date, title, tag, id }: ISingleNoteProps) {
+export default function SingleNote({ date, title, tag, id, onNoteActive }: ISingleNoteProps & { onNoteActive: () => void }) {
+
     return (
         <button
             className='flex flex-col items-left gap-3 border-b border-gray-300 py-5 px-2 hover:bg-gray-100 w-full text-left'
-            onClick={() => console.log(id)}
+            onClick={onNoteActive}
         >
             <h2 className='text-md font-bold'>{title}</h2>
             <section className='flex justify-start items-center gap-2'>

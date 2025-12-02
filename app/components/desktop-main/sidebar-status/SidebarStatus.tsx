@@ -2,8 +2,8 @@
 import { useContextNotes } from '@/app/ContextNotes'
 import CreateNoteButton from '../create-note-section/CreateNoteButton'
 import ListOfNotes from '../create-note-section/ListOfNotes'
-import StatusMsg from './StatusMsg'
 import SettingMain from '../setting-main/SettingMain'
+import ArchiveNotes from './ArchiveNotes'
 
 export default function SidebarStatus() {
     const { active, settingStatus } = useContextNotes()
@@ -19,7 +19,7 @@ export default function SidebarStatus() {
                 settingStatus
                     ?
                     <SettingMain />
-                    : <StatusMsg />
+                    : <ArchiveNotes />
             }
 
         </section>
