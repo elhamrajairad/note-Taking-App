@@ -5,48 +5,27 @@ import clockIcon from "@/public/icon-clock.svg"
 import { useContextNotes } from '@/app/ContextNotes'
 import { useState } from 'react'
 
-export interface ISingleNoteProps {
-    id: number
+
+export interface INewNoteProps {
     title: string,
     description: string
     tag: string
-    date: string
 }
 
 export default function CreateNoteForm() {
     const { newNoteStatus, setNewNoteStatusToggle, handlerSetNewNote } = useContextNotes()
-    const [note, setNote] = useState<ISingleNoteProps>({
-        id: 0,
+    const [note, setNote] = useState<INewNoteProps>({
+
         title: "",
         description: "",
         tag: "",
-        date: ""
+
     })
-
     function handlerSetNote() {
-        if (!note.title.trim()) return
+        handlerSetNewNote(note)
+        // setNewNoteStatusToggle(false)
 
-        const now = new Date()
-        const formattedDate = now.toLocaleString('en-US', {
-            year: "numeric",
-            month: 'short',
-            day: 'numeric',
-        });
-
-        // ایجاد یک یادداشت جدید با تمام مقادیر به‌روز شده
-        const newNoteToAdd: ISingleNoteProps = {
-            id: Math.ceil(Math.random() * 10000),
-            title: note.title,
-            description: note.description,
-            tag: note.tag,
-            date: formattedDate
-        }
-
-        handlerSetNewNote(newNoteToAdd)
-        setNewNoteStatusToggle(false)
-
-        // ریست فرم
-        setNote({ id: 0, title: "", description: "", tag: "", date: "" })
+        setNote({ title: "", description: "", tag: "" })
     }
 
 

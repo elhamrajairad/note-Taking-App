@@ -1,6 +1,16 @@
 "use client"
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { ISingleNoteProps } from "./components/form-create-note/CreateNoteForm";
+import { INewNoteProps } from "./components/form-create-note/CreateNoteForm";
+import { v4 as uuidv4 } from 'uuid';
+
+
+export interface ISingleNoteProps {
+    id: string
+    title: string,
+    description: string
+    tag: string
+    date: string
+}
 interface IContextNotesProps {
     active: string
     setToggleTab: (active: string) => void
@@ -15,7 +25,7 @@ interface IContextNotesProps {
 
     //notes
     notes: ISingleNoteProps[]
-    handlerSetNewNote: (note: ISingleNoteProps) => void
+    handlerSetNewNote: (note: INewNoteProps) => void
 }
 
 export const ContextNotes = createContext<IContextNotesProps | null>(null)
@@ -34,8 +44,26 @@ export function ProviderNotes({ children }: { children: React.ReactNode }) {
     const [activeTabSetting, setTabActiveSetting] = useState<string>("font")
     //manage notes:
     const [notes, setNotes] = useState<ISingleNoteProps[]>([])
-    function handlerSetNewNote(note: ISingleNoteProps) {
-        setNotes(prev => ([...prev, note]))
+    function handlerSetNewNote(note: INewNoteProps) {
+        if (!note.title.trim()) return
+
+        const now = new Date()
+        const formattedDate = now.toLocaleString('en-US', {
+            year: "numeric",
+            month: 'short',
+            day: 'numeric',
+        });
+
+        // ایجاد یک یادداشت جدید با تمام مقادیر به‌روز شده
+        const newNoteToAdd: ISingleNoteProps = {
+            id: uuidv4(),
+            title: note.title,
+            description: note.description,
+            tag: note.tag,
+            date: formattedDate
+        }
+
+        setNotes(prev => ([...prev, newNoteToAdd]))
     }
 
     useEffect(() => {
