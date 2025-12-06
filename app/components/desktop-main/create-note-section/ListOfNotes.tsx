@@ -4,9 +4,7 @@ import StatusMsg from '../sidebar-status/StatusMsg'
 import SingleNote from './SingleNote'
 
 export default function ListOfNotes() {
-    const { notes, activeNote, setActiveNote } = useContextNotes()
-    console.log(activeNote)
-
+    const { notes, setActiveNote } = useContextNotes()
     if (notes.length > 0) {
         return (
             <section className='my-4 py-3'>

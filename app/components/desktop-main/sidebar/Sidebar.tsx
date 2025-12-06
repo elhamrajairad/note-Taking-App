@@ -5,6 +5,7 @@ import TabSidebar from './TabSidebar'
 import homeIcon from "@/public/home.svg"
 import archiveIcon from "@/public/archive.svg"
 import { useContextNotes } from '@/app/ContextNotes'
+import ListOfTag from './ListOfTag'
 
 export default function Sidebar() {
     const titleTabs = [
@@ -35,6 +36,7 @@ export default function Sidebar() {
             </section>
             <section className='pt-4 border-t border-gray-200'>
                 <h2>Tags</h2>
+                <ListOfTag />
             </section>
         </aside>
     )

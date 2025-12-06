@@ -13,9 +13,9 @@ export interface INewNoteProps {
 }
 
 export default function CreateNoteForm() {
-    const { newNoteStatus, setNewNoteStatusToggle, handlerSetNewNote } = useContextNotes()
-    const [note, setNote] = useState<INewNoteProps>({
+    const { newNoteStatus, handlerSetNewNote, } = useContextNotes()
 
+    const [note, setNote] = useState<INewNoteProps>({
         title: "",
         description: "",
         tag: "",
